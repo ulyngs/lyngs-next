@@ -40,7 +40,7 @@ export default function YouTubeEmbed({
 
   if (!videoId) {
     return (
-      <div className="aspect-video overflow-hidden bg-navy/5 leading-none">
+      <div className="frame aspect-video bg-panel leading-none">
         <iframe
           src={embed}
           title={title}
@@ -57,7 +57,7 @@ export default function YouTubeEmbed({
     if (start != null) params.set("start", String(start));
 
     return (
-      <div className="aspect-video overflow-hidden bg-navy/5 leading-none">
+      <div className="frame aspect-video bg-panel leading-none">
         <iframe
           src={`https://www.youtube.com/embed/${videoId}?${params.toString()}`}
           title={title}
@@ -73,7 +73,7 @@ export default function YouTubeEmbed({
     <button
       type="button"
       onClick={() => setPlaying(true)}
-      className="group relative block aspect-video w-full overflow-hidden bg-navy/5 p-0 leading-none"
+      className="group frame relative block aspect-video w-full bg-panel p-0 leading-none"
       aria-label={`Play video: ${title}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -83,19 +83,10 @@ export default function YouTubeEmbed({
         width={poster ? 1600 : 480}
         height={poster ? 897 : 360}
         loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-[1.02]"
+        className="absolute inset-0 h-full w-full object-cover"
       />
-      <span className="absolute inset-0 bg-navy/15 transition group-hover:bg-navy/25" />
-      <span className="absolute inset-0 flex items-center justify-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-navy/70 text-white shadow-sm transition group-hover:bg-teal group-hover:scale-105">
-          <svg
-            viewBox="0 0 24 24"
-            className="ml-0.5 h-5 w-5 fill-current"
-            aria-hidden
-          >
-            <path d="M8 5.14v13.72L19 12 8 5.14z" />
-          </svg>
-        </span>
+      <span className="absolute bottom-0 left-0 bg-ink px-[1ch] leading-[1.65] text-paper">
+        Play
       </span>
     </button>
   );

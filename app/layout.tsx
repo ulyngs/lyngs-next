@@ -1,26 +1,15 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import Script from "next/script";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
-
-const inter = Inter({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-plex-mono",
   display: "swap",
 });
 
@@ -51,11 +40,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} h-full antialiased`}
+      className={`${plexMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body
-        className="flex min-h-full flex-col bg-cream font-sans text-foreground"
+        className="flex min-h-full flex-col bg-paper font-sans text-ink"
         suppressHydrationWarning
       >
         <Nav />

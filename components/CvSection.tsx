@@ -14,8 +14,8 @@ function YearCell({
   if (!label) return <span />;
   return (
     <span
-      className={`whitespace-nowrap text-sm tabular-nums text-muted ${
-        hideRepeat ? "text-transparent select-none" : ""
+      className={`whitespace-nowrap   text-dim ${
+        hideRepeat ? "max-sm:hidden sm:text-transparent sm:select-none" : ""
       }`}
     >
       {label}
@@ -37,7 +37,7 @@ export function CvEntryList({
   let prevYear: string | null = null;
 
   return (
-    <ul className="divide-y divide-border">
+    <ul>
       {entries.map((entry, i) => {
         const year =
           yearKey === "yearBegin" ? entry.yearBegin : entry.yearLabel;
@@ -47,10 +47,10 @@ export function CvEntryList({
         return (
           <li
             key={`${entry.type}-${entry.what}-${entry.date}-${i}`}
-            className="grid grid-cols-[6.5rem_1fr] gap-4 py-3 md:grid-cols-[8rem_1fr]"
+            className="grid gap-x-10 py-1.5 sm:grid-cols-[13ch_1fr]"
           >
             <YearCell label={year} hideRepeat={hideRepeat} />
-            <div className="min-w-0 text-sm leading-relaxed">
+            <div className="min-w-0 max-w-[44rem]">
               <EntryBody entry={entry} />
             </div>
           </li>
@@ -76,24 +76,24 @@ function EntryBody({ entry }: { entry: CvEntry }) {
     return (
       <div>
         {venueLine && (
-          <p className="font-medium text-navy">
+          <p className="text-ink">
             <Md text={venueLine} />
           </p>
         )}
-        <p className="mt-0.5 text-foreground">
+        <p className="mt-0.5 text-ink">
           <Md text={title} />
           {entry.whatTranslation && (
-            <span className="text-muted"> ({entry.whatTranslation})</span>
+            <span className="text-dim"> ({entry.whatTranslation})</span>
           )}
         </p>
-        <div className="mt-1 flex gap-3 text-teal">
+        <div className="mt-1 flex gap-3 text-ink">
           {entry.slides && (
-            <a href={entry.slides} className="hover:underline">
+            <a href={entry.slides} className="">
               Slides
             </a>
           )}
           {entry.video && (
-            <a href={entry.video} className="hover:underline">
+            <a href={entry.video} className="">
               Video
             </a>
           )}
@@ -106,7 +106,7 @@ function EntryBody({ entry }: { entry: CvEntry }) {
     return (
       <p>
         {entry.where && (
-          <span className="font-medium text-navy">
+          <span className="text-ink">
             <Md text={entry.where} />
           </span>
         )}
@@ -127,13 +127,13 @@ function EntryBody({ entry }: { entry: CvEntry }) {
   ) {
     return (
       <div>
-        <p className="font-medium text-navy">
+        <p className="text-ink">
           <Md text={title} />
         </p>
         {entry.where && (
-          <p className="mt-0.5 text-muted">
+          <p className="mt-0.5 text-dim">
             {entry.url ? (
-              <a href={entry.url} className="text-teal hover:underline">
+              <a href={entry.url} className="text-ink">
                 <Md text={entry.where} />
               </a>
             ) : (
@@ -142,7 +142,7 @@ function EntryBody({ entry }: { entry: CvEntry }) {
           </p>
         )}
         {entry.additionalInfo && (
-          <p className="mt-0.5 text-muted">
+          <p className="mt-0.5 text-dim">
             <Md text={entry.additionalInfo} />
           </p>
         )}
@@ -154,11 +154,11 @@ function EntryBody({ entry }: { entry: CvEntry }) {
     return (
       <div>
         <p>
-          <span className="font-medium text-navy">{title}</span>
+          <span className="text-ink">{title}</span>
           {entry.institution ? `, ${entry.institution}` : ""}
         </p>
         {entry.where && (
-          <p className="mt-0.5 text-muted">
+          <p className="mt-0.5 text-dim">
             <Md text={entry.where} />
           </p>
         )}
@@ -170,7 +170,7 @@ function EntryBody({ entry }: { entry: CvEntry }) {
     return (
       <div>
         <p>
-          <span className="font-medium text-navy">{title}</span>
+          <span className="text-ink">{title}</span>
           {entry.where ? (
             <>
               , <Md text={entry.where} />
@@ -178,12 +178,12 @@ function EntryBody({ entry }: { entry: CvEntry }) {
           ) : null}
         </p>
         {entry.additionalInfo && (
-          <p className="mt-0.5 text-muted">
+          <p className="mt-0.5 text-dim">
             <Md text={entry.additionalInfo} />
           </p>
         )}
         {entry.additionalInfo2 && (
-          <p className="mt-0.5 text-muted">
+          <p className="mt-0.5 text-dim">
             <Md text={entry.additionalInfo2} />
           </p>
         )}
@@ -194,7 +194,7 @@ function EntryBody({ entry }: { entry: CvEntry }) {
   if (entry.type === "technical") {
     return (
       <p>
-        <span className="font-medium text-navy">{title}</span>{" "}
+        <span className="text-ink">{title}</span>{" "}
         {entry.additionalInfo && <Md text={entry.additionalInfo} />}
       </p>
     );
@@ -204,7 +204,7 @@ function EntryBody({ entry }: { entry: CvEntry }) {
   return (
     <div>
       <p>
-        <span className="font-medium text-navy">
+        <span className="text-ink">
           <Md text={title} />
         </span>
         {entry.where && (
@@ -214,7 +214,7 @@ function EntryBody({ entry }: { entry: CvEntry }) {
         )}
       </p>
       {entry.additionalInfo && (
-        <p className="mt-0.5 text-muted">
+        <p className="mt-0.5 text-dim">
           <Md text={entry.additionalInfo} />
         </p>
       )}
@@ -232,7 +232,7 @@ export function CvDomain({
   return (
     <h2
       id={id}
-      className="mt-14 mb-0 scroll-mt-24 font-serif text-3xl font-semibold text-navy first:mt-0 [&+h3]:mt-3"
+      className="mt-20 scroll-mt-6 border-t border-ink pt-3 first:mt-0"
     >
       {children}
     </h2>
@@ -249,7 +249,7 @@ export function CvHeading({
   return (
     <h3
       id={id}
-      className="mt-10 mb-4 scroll-mt-24 font-serif text-xl font-semibold text-navy"
+      className="mt-8 mb-2 scroll-mt-6"
     >
       {children}
     </h3>

@@ -1,91 +1,196 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/*
+ * The site is set like a Unix manual page:
+ * - one typeface in one size; bold is the only emphasis
+ * - labels hang in the left margin, images in the right, text in between
+ * - black on white; colour comes only from logos and pictures
+ */
 :root {
-  --cream: #f7f6f3;
-  --navy: #1e2d3e;
-  --navy-mid: #2a3b4f;
-  --navy-card: #243447;
-  --teal: #2a9d8f;
-  --teal-soft: #e5f5f3;
-  --coral: #c45c5c;
-  --muted: #5c6570;
-  --border: #e4e1db;
-  --foreground: #2c2c35;
+  --paper: #ffffff;
+  --panel: #f2f2f2;
+  --line: #cfcfcf;
+  --dim: #5e5e5e;
+  --ink: #111111;
+  --corner: 2px;
 }
 
 @theme inline {
-  --color-background: var(--cream);
-  --color-foreground: var(--foreground);
-  --color-cream: var(--cream);
-  --color-creamDark: #f1eeea;
-  --color-navy: var(--navy);
-  --color-navyMid: var(--navy-mid);
-  --color-navyCard: var(--navy-card);
-  --color-teal: var(--teal);
-  --color-tealSoft: var(--teal-soft);
-  --color-coral: var(--coral);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-warmGrey: #eceae6;
-  --color-hoverWash: #efece7;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-dim: var(--dim);
+  --color-ink: var(--ink);
+  --font-sans: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong,
+  b {
+    font-weight: 600;
+  }
+
+  a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  img,
+  video,
+  iframe {
+    border-radius: var(--corner);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 48rem) {
+    body {
+      font-size: 1rem;
+    }
+  }
 }
 
-body {
-  background: var(--cream);
-  color: var(--foreground);
-}
-
+/* Unlayered, so reverse video also wins over utilities on nested text. */
+a:hover,
+a:hover *,
 ::selection {
-  background: var(--teal-soft);
-  color: var(--navy);
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+@layer components {
+  .page {
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  /* label | body */
+  .man {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 2.5rem;
+    scroll-margin-top: 1.5rem;
+  }
+
+  .man-body {
+    min-width: 0;
+    padding-left: 3ch;
+  }
+
+  /* text | image, inside a body */
+  .man-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem 2.5rem;
+    align-items: start;
+  }
+
+  .man-row > * {
+    min-width: 0;
+  }
+
+  /* Wrapper around an image or video that carries a border or an overlay */
+  .frame {
+    overflow: hidden;
+    border-radius: var(--corner);
+  }
+
+  .man-text {
+    max-width: 38rem;
+  }
+
+  @media (min-width: 48rem) {
+    .page {
+      padding-inline: 2rem;
+    }
+    .man {
+      grid-template-columns: 11rem minmax(0, 1fr);
+    }
+    .man-body {
+      padding-left: 0;
+    }
+    .man-label {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .man-row {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+    }
+  }
 }
 
 .prose-lyngs {
-  --tw-prose-body: #2c2c35;
-  --tw-prose-headings: #1e2d3e;
-  --tw-prose-links: #2a9d8f;
-  --tw-prose-bold: #1e2d3e;
-  --tw-prose-quotes: #5c6570;
-  --tw-prose-code: #1e2d3e;
-  --tw-prose-pre-bg: #1e2d3e;
+  --tw-prose-body: var(--ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-links: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-counters: var(--dim);
+  --tw-prose-bullets: var(--ink);
+  --tw-prose-hr: var(--line);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--ink);
+  --tw-prose-captions: var(--dim);
+  --tw-prose-code: var(--ink);
+  --tw-prose-pre-code: var(--ink);
+  --tw-prose-pre-bg: var(--panel);
+  --tw-prose-th-borders: var(--ink);
+  --tw-prose-td-borders: var(--line);
+  font-size: inherit;
+  line-height: inherit;
 }
 
-.prose-lyngs pre,
-.prose-lyngs img {
-  border-radius: 0.75rem;
+.prose-lyngs :is(h2, h3, h4, h5, h6, pre, code, table, figcaption, blockquote) {
+  font-size: 1em;
+  line-height: inherit;
+}
+
+.prose-lyngs :is(h2, h3, h4, h5, h6) {
+  font-weight: 600;
+}
+
+.prose-lyngs :is(a, blockquote) {
+  font-weight: 400;
+}
+
+.prose-lyngs pre {
+  border-radius: 0;
 }
 
 /* Always-visible scrollbar for the CV dissemination list */
 .dissemination-scroll {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: #a8a39a #eceae6;
+  scrollbar-color: var(--ink) var(--panel);
 }
 
-.dissemination-scroll::-webkit-scrollbar {
-  width: 10px;
-}
-
-.dissemination-scroll::-webkit-scrollbar-track {
-  background: #eceae6;
-  border-radius: 999px;
-  margin-block: 6px;
-}
-
-.dissemination-scroll::-webkit-scrollbar-thumb {
-  background: #a8a39a;
-  border-radius: 999px;
-  border: 2px solid #eceae6;
-}
-
-.dissemination-scroll::-webkit-scrollbar-thumb:hover {
-  background: #8a857c;
+/* Embeds in post bodies come with fixed pixel widths */
+.prose-lyngs iframe {
+  max-width: 100%;
 }

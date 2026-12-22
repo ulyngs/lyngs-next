@@ -70,20 +70,17 @@ export default function CvPage() {
   const volunteering = getCvByType("volunteering");
 
   return (
-    <div className="mx-auto max-w-5xl px-5 pt-8 pb-12 md:px-8 md:pt-10 md:pb-16">
+    <div className="page pt-14 pb-24 md:pt-24">
       <PageHeader title="Curriculum vitae" />
 
-      <div className="grid gap-10 lg:grid-cols-[180px_1fr]">
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <p className="mb-3 text-[12px] font-semibold tracking-[0.08em] text-muted uppercase">
-            On this page
-          </p>
+      <div className="man mt-16">
+        <aside className="man-label mb-10 md:mb-0 md:pt-3">
           <CvToc items={toc} />
         </aside>
 
-        <div>
+        <div className="man-body">
           <CvDomain id="summary">Summary</CvDomain>
-          <div className="mt-4 space-y-4 text-sm leading-relaxed text-foreground/90 md:text-base">
+          <div className="man-text mt-2 space-y-[1.65em]">
             <p>
               I am passionate about using insights from the behavioural
               neurosciences to{" "}
@@ -104,9 +101,7 @@ export default function CvPage() {
               samatha meditation, dancing (Cuban salsa and swing), surfing, and
               playing music (often with my concept band the{" "}
               <a
-                href="https://karaokecollective.com"
-                className="text-teal underline decoration-teal/30 underline-offset-2"
-              >
+                href="https://karaokecollective.com">
                 Karaoke Collective
               </a>
               ).
@@ -114,7 +109,7 @@ export default function CvPage() {
           </div>
           <a
             href="/pdfs/ulrik-2-page-cv.pdf"
-            className="mt-6 inline-flex h-11 items-center rounded-xl bg-teal px-6 text-sm font-medium text-white shadow-sm transition hover:bg-teal/90"
+            className="mt-8 inline-block"
           >
             Download CV (PDF)
           </a>

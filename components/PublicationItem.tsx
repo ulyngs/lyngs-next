@@ -7,7 +7,7 @@ import { InlineMarkdown } from "@/lib/inline-markdown";
 function highlightAuthor(authors: string) {
   return authors.replace(
     /Ulrik Lyngs/g,
-    "<strong class='font-semibold text-navy'>Ulrik Lyngs</strong>",
+    "<strong class='font-normal text-ink'>Ulrik Lyngs</strong>",
   );
 }
 
@@ -17,19 +17,14 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
   return (
     <article
       id={pub.anchor}
-      className="scroll-mt-24 border-b border-border py-6 last:border-b-0"
+      className="man-row scroll-mt-6"
     >
-      <div className="grid gap-4 md:grid-cols-[7rem_1fr_minmax(0,14rem)]">
-        <p className="text-xs font-medium tracking-wide text-muted uppercase">
-          {pub.type}
-        </p>
-
-        <div className="min-w-0">
-          <h3 className="font-serif text-lg leading-snug text-navy">
+        <div className="man-text">
+          <p className="text-dim">{pub.type}</p>
+          <h3 className="font-normal">
             {pub.url ? (
               <a
                 href={pub.url}
-                className="text-navy hover:underline"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -40,12 +35,12 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
             )}
           </h3>
           <p
-            className="mt-1 text-sm text-muted"
+            className="mt-1 text-dim"
             dangerouslySetInnerHTML={{ __html: highlightAuthor(pub.authors) }}
           />
-          <p className="mt-1 text-sm text-foreground/80">
+          <p className="mt-1 text-ink">
             {pub.venueAbbrev && (
-              <span className="font-medium text-navy">
+              <span>
                 <InlineMarkdown text={pub.venueAbbrev} />:{" "}
               </span>
             )}
@@ -53,7 +48,7 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
           </p>
 
           {pub.award && (
-            <p className="mt-2 flex items-center gap-2 text-sm text-teal">
+            <p className="mt-2 flex items-center gap-2 text-ink">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/ribbon_xs.png"
@@ -66,21 +61,20 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
             </p>
           )}
 
-          <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+          <div className="mt-3 flex flex-wrap gap-x-[2.5ch]">
             {pub.pdf && (
-              <a href={pub.pdf} className="text-teal hover:underline">
+              <a href={pub.pdf}>
                 pdf
               </a>
             )}
             {pub.ebook && (
-              <a href={pub.ebook} className="text-teal hover:underline">
+              <a href={pub.ebook}>
                 e-book
               </a>
             )}
             {pub.materials && (
               <a
                 href={pub.materials}
-                className="text-teal hover:underline"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -88,14 +82,13 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
               </a>
             )}
             {pub.blog && (
-              <a href={pub.blog} className="text-teal hover:underline">
+              <a href={pub.blog}>
                 blog
               </a>
             )}
             {pub.fullTalk && (
               <a
                 href={pub.fullTalk}
-                className="text-teal hover:underline"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -103,7 +96,7 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
               </a>
             )}
             {pub.bibtex && (
-              <a href={pub.bibtex} className="text-teal hover:underline">
+              <a href={pub.bibtex}>
                 bibtex
               </a>
             )}
@@ -111,31 +104,23 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
               <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
-                className="inline-flex items-center gap-1.5 text-teal hover:underline"
+                className="underline decoration-1 underline-offset-[0.25em] hover:bg-ink hover:text-paper"
                 aria-expanded={open}
               >
-                abstract
-                <span
-                  aria-hidden
-                  className={`inline-block text-[0.7em] transition-transform ${
-                    open ? "rotate-90" : ""
-                  }`}
-                >
-                  ›
-                </span>
+                {open ? "hide abstract" : "abstract"}
               </button>
             )}
           </div>
 
           {open && pub.abstract && (
-            <p className="mt-3 rounded-xl bg-warmGrey px-4 py-3 text-sm leading-relaxed text-muted">
+            <p className="mt-4 border-l border-ink pl-[2ch]">
               {pub.abstract}
             </p>
           )}
         </div>
 
         {pub.teaserVideoEmbed && (
-          <div className="self-start overflow-hidden rounded-xl">
+          <div className="self-start overflow-hidden">
             <div className="aspect-video">
               <iframe
                 src={pub.teaserVideoEmbed}
@@ -146,7 +131,6 @@ export default function PublicationItem({ pub }: { pub: Publication }) {
             </div>
           </div>
         )}
-      </div>
     </article>
   );
 }

@@ -82,60 +82,51 @@ export default async function PostPage({
   };
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 md:px-6 md:py-16">
+    <article className="page pt-14 pb-24 md:pt-24">
       <JsonLd data={schema} />
 
-      <Link href="/blog/" className="text-sm text-teal hover:underline">
-        ← Blog
-      </Link>
-
-      <header className="mt-6 mb-10">
-        <p className="text-sm text-muted">{formatPostDate(post.date)}</p>
-        <h1 className="mt-2 font-serif text-3xl font-semibold leading-tight text-navy md:text-4xl">
-          {post.title}
-        </h1>
-        {descriptionHtml && (
-          <div
-            className="prose prose-lyngs mt-4 max-w-none text-lg leading-relaxed text-muted prose-p:my-0 prose-a:text-teal"
-            dangerouslySetInnerHTML={{ __html: descriptionHtml }}
-          />
-        )}
-        {post.categories.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {post.categories.map((cat) => (
-              <span
-                key={cat}
-                className="rounded-full bg-tealSoft px-2.5 py-0.5 text-xs text-teal"
-              >
-                {cat}
-              </span>
-            ))}
-          </div>
-        )}
+      <header className="man">
+        <p className="text-dim">{formatPostDate(post.date)}</p>
+        <div className="man-body">
+          <h1>{post.title}</h1>
+          {descriptionHtml && (
+            <div
+              className="prose prose-lyngs man-text text-dim prose-p:my-0"
+              dangerouslySetInnerHTML={{ __html: descriptionHtml }}
+            />
+          )}
+          {post.categories.length > 0 && (
+            <p className="mt-2 text-dim">{post.categories.join(", ")}</p>
+          )}
+        </div>
       </header>
 
-      {post.teaser && teaserSize && (
-        <Image
-          src={post.teaser}
-          alt=""
-          width={teaserSize.width}
-          height={teaserSize.height}
-          sizes="(min-width: 820px) 720px, 100vw"
-          loading="eager"
-          className="mb-10 w-full rounded-2xl"
-        />
-      )}
+      <div className="man mt-12">
+        <p className="man-label mb-8">
+          <Link href="/blog/">Blog</Link>
+        </p>
+        <div className="man-body max-w-[44rem]">
+          {post.teaser && teaserSize && (
+            <Image
+              src={post.teaser}
+              alt=""
+              width={teaserSize.width}
+              height={teaserSize.height}
+              sizes="(min-width: 820px) 704px, 100vw"
+              loading="eager"
+              className="mb-10 w-full"
+            />
+          )}
 
-      <div
-        className="prose prose-lyngs max-w-none prose-headings:font-serif prose-a:text-teal prose-img:rounded-xl"
-        dangerouslySetInnerHTML={{ __html: bodyHtml }}
-      />
+          <div
+            className="prose prose-lyngs max-w-none"
+            dangerouslySetInnerHTML={{ __html: bodyHtml }}
+          />
 
-      <div className="mt-14 border-t border-border pt-6 text-sm text-muted">
-        <Link href="/blog/" className="text-teal hover:underline">
-          ← Back to all posts
-        </Link>
-        <span className="sr-only">{postPath(post)}</span>
+          <p className="mt-14">
+            <Link href="/blog/">Back to all posts</Link>
+          </p>
+        </div>
       </div>
     </article>
   );

@@ -22,26 +22,22 @@ export default function CvToc({ items }: { items: TocItem[] }) {
 
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort(
-            (a, b) =>
-              a.boundingClientRect.top - b.boundingClientRect.top,
-          );
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-20% 0px -65% 0px",
-        threshold: [0, 1],
-      },
-    );
+    // The current section is the last heading above the upper third of the window.
+    const update = () => {
+      const line = window.innerHeight / 3;
+      const passed = elements.filter(
+        (el) => el.getBoundingClientRect().top <= line,
+      );
+      setActiveId((passed.at(-1) ?? elements[0]).id);
+    };
 
-    for (const el of elements) observer.observe(el);
-    return () => observer.disconnect();
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, [items]);
 
   const activeParentId =
@@ -52,34 +48,25 @@ export default function CvToc({ items }: { items: TocItem[] }) {
     )?.id ?? items[0]?.id;
 
   return (
-    <nav className="flex flex-wrap gap-2 lg:flex-col lg:gap-0.5">
-      {items.map((item) => {
-        const isActiveParent = item.id === activeParentId;
-        const showChildren = Boolean(item.children?.length && isActiveParent);
-
-        return (
-          <div key={item.id}>
+    <nav aria-label="On this page">
+      <ul className="flex flex-wrap gap-x-[2.5ch] md:block">
+        {items.map((item) => (
+          <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className={`block rounded-lg px-2 py-1 text-sm transition ${
-                item.id === activeId || isActiveParent
-                  ? "font-medium text-navy"
-                  : "text-muted hover:bg-hoverWash hover:text-navy"
-              }`}
+              className={`no-underline ${item.id === activeParentId ? "font-semibold" : ""}`}
             >
               {item.label}
             </a>
-            {showChildren && (
-              <ul className="mt-0.5 mb-1 ml-3 border-l border-border pl-2">
-                {item.children!.map((child) => (
+            {item.children && item.id === activeParentId && (
+              <ul className="hidden pl-[3ch] md:block">
+                {item.children.map((child) => (
                   <li key={child.id}>
                     <a
                       href={`#${child.id}`}
-                      className={`block rounded-lg px-2 py-0.5 text-[13px] transition ${
-                        child.id === activeId
-                          ? "font-medium text-navy"
-                          : "text-muted hover:bg-hoverWash hover:text-navy"
-                      }`}
+                      className={
+                        child.id === activeId ? "" : "text-dim no-underline"
+                      }
                     >
                       {child.label}
                     </a>
@@ -87,9 +74,9 @@ export default function CvToc({ items }: { items: TocItem[] }) {
                 ))}
               </ul>
             )}
-          </div>
-        );
-      })}
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

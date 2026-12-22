@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 type Tone = "cream" | "warm" | "navy";
 
 const tones: Record<Tone, string> = {
-  cream: "bg-cream text-foreground",
-  warm: "bg-warmGrey text-foreground",
-  navy: "bg-navy text-white",
+  cream: "bg-paper text-ink",
+  warm: "bg-panel text-ink",
+  navy: "bg-ink text-paper",
 };
 
 export default function Section({

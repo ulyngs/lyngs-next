@@ -28,7 +28,7 @@ const tools: ResearchTool[] = [
     id: "pagedownCV",
     title: "pagedownCV",
     description:
-      "Keeping an academic CV updated is tedious. These R Markdown templates generate CVs in different formats from entries kept in a spreadsheet.",
+      "Before AI, keeping an academic CV updated was tedious. I made a bunch of R Markdown templates for generating CVs from entries kept in a spreadsheet.",
     href: "https://github.com/ulyngs/pagedownCV",
     githubHref: "https://github.com/ulyngs/pagedownCV",
     imageSrc: "/images/cv-formats.jpg",
@@ -49,68 +49,47 @@ const tools: ResearchTool[] = [
 
 export default function ResearchToolsGrid() {
   return (
-    <div className="mt-4 grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+    <ul className="mt-6 space-y-10">
       {tools.map((tool) => (
-        <div
-          key={tool.id}
-          className="group flex flex-col overflow-hidden rounded-xl border border-border bg-white px-5 pt-5 pb-4 transition hover:border-teal/40 hover:shadow-sm"
-        >
-          <h3 className="font-serif text-xl font-medium text-navy">
-            {tool.title}
-          </h3>
-          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-            {tool.githubHref && (
-              <a
-                href={tool.githubHref}
-                target="_blank"
-                rel="noreferrer"
-                className="text-teal hover:underline"
-              >
-                GitHub
-              </a>
-            )}
-            {tool.secondaryHref && (
-              <a
-                href={tool.secondaryHref}
-                target="_blank"
-                rel="noreferrer"
-                className="text-teal hover:underline"
-              >
-                {tool.secondaryLabel}
-              </a>
-            )}
-            {!tool.githubHref && !tool.secondaryHref && (
-              <a
-                href={tool.href}
-                target="_blank"
-                rel="noreferrer"
-                className="text-teal hover:underline"
-              >
-                Open
-              </a>
-            )}
+        <li key={tool.id} className="man-row">
+          <div className="man-text">
+            <h4>{tool.title}</h4>
+            <p>{tool.description}</p>
+            <p className="mt-2 flex flex-wrap gap-x-[2.5ch]">
+              {tool.githubHref && (
+                <a href={tool.githubHref} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+              )}
+              {tool.secondaryHref && (
+                <a href={tool.secondaryHref} target="_blank" rel="noreferrer">
+                  {tool.secondaryLabel}
+                </a>
+              )}
+              {!tool.githubHref && !tool.secondaryHref && (
+                <a href={tool.href} target="_blank" rel="noreferrer">
+                  Open
+                </a>
+              )}
+            </p>
           </div>
-
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            {tool.description}
-          </p>
 
           <a
             href={tool.href}
             target="_blank"
             rel="noreferrer"
-            className="relative mt-4 block aspect-[16/10] overflow-hidden rounded-lg border border-border"
+            className="frame relative block aspect-[16/10] border border-line"
           >
             <Image
               src={tool.imageSrc}
               alt={`Screenshot of ${tool.title}`}
               fill
-              sizes="(min-width: 1024px) 220px, (min-width: 640px) 30vw, 100vw"
+              sizes="(min-width: 1024px) 288px, 100vw"
               className="object-cover object-top"
             />
           </a>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

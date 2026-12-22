@@ -55,11 +55,12 @@ export default function DisseminationTabs({
             key={t.id}
             type="button"
             onClick={() => setTab(t.id)}
-            className={`rounded-xl px-4 py-2 text-sm transition-colors ${
+            className={`px-[1ch] ${
               tab === t.id
-                ? "bg-navy text-white"
-                : "bg-warmGrey text-muted hover:bg-hoverWash hover:text-navy"
+                ? "bg-ink text-paper"
+                : "underline decoration-1 underline-offset-[0.25em] hover:bg-ink hover:text-paper"
             }`}
+            aria-pressed={tab === t.id}
           >
             {t.label}
           </button>
@@ -74,10 +75,10 @@ export default function DisseminationTabs({
         </div>
         {canScrollMore && (
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-gradient-to-t from-cream via-cream/90 to-transparent pb-2"
+            className="pointer-events-none absolute inset-x-0 bottom-0 flex h-16 items-end justify-center bg-gradient-to-t from-paper to-transparent pb-2"
             aria-hidden
           >
-            <span className="text-xs text-muted">Scroll for more</span>
+            <span className="bg-paper px-[1ch] text-dim">Scroll for more</span>
           </div>
         )}
       </div>
