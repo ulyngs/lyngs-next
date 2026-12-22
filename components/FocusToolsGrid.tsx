@@ -12,7 +12,6 @@ type FocusTool = {
   logoSrc: string;
   videoSrc?: string;
   stillSrc?: string;
-  stillInsetSrc?: string;
   /** Which part of a tall screenshot to show, as a CSS object-position. */
   stillPosition?: string;
 };
@@ -77,8 +76,7 @@ const tools: FocusTool[] = [
     href: "https://digitalhabits.org/tools/mail",
     githubHref: "https://github.com/ulyngs/digital-habits-mail",
     logoSrc: "/images/tool-logos/logo-dh-mail-no-bg.svg",
-    stillSrc: "/images/tool-screenshots/mail-inbox.png",
-    stillInsetSrc: "/images/tool-screenshots/mail-popout.png",
+    stillSrc: "/images/tool-screenshots/mail.png",
   },
 ];
 
@@ -162,15 +160,6 @@ function ToolRow({ tool }: { tool: FocusTool }) {
             className="object-cover object-top"
             style={{ objectPosition: tool.stillPosition }}
           />
-          {tool.stillInsetSrc && (
-            <Image
-              src={tool.stillInsetSrc}
-              alt=""
-              width={433}
-              height={700}
-              className="absolute right-2 bottom-2 h-auto w-[22%] border border-line"
-            />
-          )}
         </div>
       ) : null}
     </li>
