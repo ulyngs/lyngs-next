@@ -73,7 +73,7 @@ const tools: FocusTool[] = [
     id: "mail",
     title: "Mail",
     description:
-      "Our calmer email app that lets you decide when email reaches you: like pause new messages, or have your work inbox disappear automatically after 6 p.m.",
+      "Our calm email application that lets you decide when email reaches you: like pause new messages, or have your work inbox disappear automatically after 6 p.m.",
     href: "https://digitalhabits.org/tools/mail",
     githubHref: "https://github.com/ulyngs/digital-habits-mail",
     logoSrc: "/images/tool-logos/logo-dh-mail-no-bg.svg",
